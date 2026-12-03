@@ -38,8 +38,9 @@ modules:
 
   VCM:
     full_name: "Vehicle Communications Module"
-    logical_address: "0x0010"
-    address_status: candidate
+    logical_address: "0x1001"
+    address_status: confirmed
+    verified: "2016 XC90 T6: gateway logical address from the DoIP VehicleIdentificationResponse (announcement). Was candidate 0x0010."
     description: >
       DoIP Ethernet gateway. Routes all diagnostic traffic to sub-modules.
       Also handles telematics (3G/4G), WiFi hotspot, and GPS on SPA.
@@ -55,8 +56,9 @@ modules:
 
   CEM:
     full_name: "Central Electronic Module"
-    logical_address: null
-    address_status: unknown
+    logical_address: "0x1A01"
+    address_status: confirmed
+    verified: "2016 XC90 T6 (petrol AWD): holds CarConfig (DID 0xF106, see docs/CARCONFIG.md), VIN F190, answers SecurityAccess"
     description: >
       Master body control module. Holds vehicle configuration (CARCfg),
       immobilizer synchronization codes, and controls most comfort features.
@@ -77,8 +79,9 @@ modules:
 
   ECM:
     full_name: "Engine Control Module"
-    logical_address: null
-    address_status: unknown
+    logical_address: "0x1630"
+    address_status: confirmed
+    verified: "2016 XC90 T6 (petrol AWD): present on functional scan"
     description: >
       Gasoline engine management. Holds boost maps, fuel maps, timing tables,
       throttle calibration, and all powertrain calibration data.
@@ -96,8 +99,9 @@ modules:
 
   TCM:
     full_name: "Transmission Control Module"
-    logical_address: null
-    address_status: unknown
+    logical_address: "0x1632"
+    address_status: confirmed
+    verified: "2016 XC90 T6 (petrol AWD): present on functional scan"
     description: >
       Controls the Aisin Warner 8HP75 8-speed automatic on T6/T8.
       Source of current gear, ATF temperature, shift pattern data.
@@ -109,8 +113,9 @@ modules:
 
   ABS_BCM:
     full_name: "Anti-lock Braking System / Brake Control Module"
-    logical_address: null
-    address_status: unknown
+    logical_address: "0x1631"
+    address_status: confirmed
+    verified: "2016 XC90 T6 (petrol AWD): confirmed by brake/ABS/ESC DTCs (C0020 wheel-speed, C2005 yaw/lateral)"
     description: >
       Handles ABS, traction control, stability control, brake assist,
       hill start assist, and auto-hold on SPA.
@@ -122,8 +127,9 @@ modules:
 
   CCM:
     full_name: "Climate Control Module"
-    logical_address: null
-    address_status: unknown
+    logical_address: "0x1A11"
+    address_status: confirmed
+    verified: "2016 XC90 T6 (petrol AWD): present on functional scan"
     description: >
       Controls HVAC system. Source of interior temp, humidity, blower speed,
       zone temperatures for front and rear.
@@ -134,8 +140,9 @@ modules:
 
   DIM:
     full_name: "Driver Information Module"
-    logical_address: null
-    address_status: unknown
+    logical_address: "0x1801"
+    address_status: confirmed
+    verified: "2016 XC90 T6 (petrol AWD): present on functional scan"
     description: >
       Instrument cluster. Displays speed, fuel, warnings. Source of odometer data.
       Odometer tampering detection: VDASH claims 99% accuracy for P1-SPA.
@@ -144,8 +151,9 @@ modules:
 
   IHU:
     full_name: "Infotainment Host Unit"
-    logical_address: null
-    address_status: unknown
+    logical_address: "0x1201"
+    address_status: confirmed
+    verified: "2016 XC90 T6 (petrol AWD): present on functional scan"
     description: >
       Sensus infotainment system. Runs Android (iCUP) or Linux (older Sensus).
       Connected via Ethernet and FlexRay to VCM.
@@ -157,8 +165,9 @@ modules:
 
   PSCM:
     full_name: "Power Steering Control Module"
-    logical_address: null
-    address_status: unknown
+    logical_address: "0x1612"
+    address_status: confirmed
+    verified: "2016 XC90 T6 (petrol AWD): present on functional scan"
     description: >
       Electric power steering controller. Steering weight/feel in each
       drive mode is configurable via CEM or PSCM config.
@@ -189,8 +198,9 @@ modules:
 
   VDDM:
     full_name: "Vehicle Dynamic Domain Host"
-    logical_address: null
-    address_status: unknown
+    logical_address: "0x1601"
+    address_status: confirmed
+    verified: "2016 XC90 T6 (petrol AWD): present on functional scan"
     description: >
       Coordinates all chassis dynamics modules (ABS, SUM, PSCM, DEM).
       Hosts drive mode logic (Comfort / Dynamic / Off-Road / Individual).
@@ -201,8 +211,9 @@ modules:
 
   SRS:
     full_name: "Supplemental Restraint System (Airbag)"
-    logical_address: null
-    address_status: unknown
+    logical_address: "0x1C01"
+    address_status: confirmed
+    verified: "2016 XC90 T6 (petrol AWD): confirmed by restraint/occupant DTCs (B0093/B0098 side restraint, B0028 deploy loop)"
     description: >
       Central airbag control module plus left (RML) and right (RMR)
       curtain/side restraint modules.
@@ -214,8 +225,9 @@ modules:
 
   DEM:
     full_name: "Differential Electronic Module"
-    logical_address: null
-    address_status: unknown
+    logical_address: "0x1638"
+    address_status: confirmed
+    verified: "2016 XC90 T6 (petrol AWD): present on functional scan (AWD)"
     description: >
       Controls the active rear differential / Haldex AWD coupling on AWD models.
     can_buses: ["CAN-HS (500kbps)"]

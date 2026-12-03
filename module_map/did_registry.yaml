@@ -38,6 +38,29 @@ standard_dids:
     status: confirmed
     notes: "ISO 14229 standard. Returns 17-char ASCII VIN string."
 
+  carconfig_block:
+    did: 0xF106
+    name: "CarConfig block (entire CEM configuration)"
+    module: CEM
+    type: raw
+    length: 1746
+    status: confirmed
+    notes: >
+      The whole CarConfig as one block on a 2016 XC90 T6 (petrol AWD). Read with 22 F106.
+      Layout: bytes[0:2]=config length (big-endian), byte[2]=checksum=sum(config) mod 256,
+      then the config. Config item N is at offset N+2. See docs/CARCONFIG.md.
+      NOT writable via 2E (silently dropped) — writes go through the programming /
+      RequestDownload path. Length is self-describing, so it may differ on other cars.
+
+  ecm_supply_voltage:
+    did: 0xF442
+    name: "ECU supply voltage"
+    module: ECM
+    type: raw
+    length: 2
+    status: confirmed
+    notes: "2016 XC90 T6: 22 F442 -> 62 F442 <u16 millivolts>. Read 0x3818 = 14.36 V."
+
   ecu_serial:
     did: 0xF18C
     name: "ECU serial number"

@@ -3,6 +3,12 @@ config/writer.py
 
 Writes configuration parameters to SPA modules via UDS 0x2E.
 
+NOTE (verified on a 2016 XC90 T6): the CEM CarConfig block (DID 0xF106) is NOT
+writable with 0x2E — the request is silently dropped in extended session. CarConfig
+writes go through the bootloader: programming session (10 82) + Level 1 SecurityAccess
+(27 01/02, a separate PIN from Level 3) + RequestDownload of the C000/8000 sectors.
+See docs/CARCONFIG.md. 0x2E may still apply to other modules/parameters.
+
 REQUIRES: Extended/programming session + security access (CEM PIN).
 The security access algorithm for SPA is not yet implemented.
 
